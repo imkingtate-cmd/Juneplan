@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#02020a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>JUNE BLUEPRINT — AGE 25</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --void:#040c1a;--slab:#0b1a2e;--slab2:#0e2035;--bd:#1a2f4a;--bd2:#243d5c;
+  --gold:#c9ccd1;--goldbr:#e8eaed;--golddim:#4a6080;
+  --jin:#7a92ab;--jinbr:#c9ccd1;--jindim:#1e3050;
+  --sl:#c9ccd1;--slbr:#e8eaed;--sldim:#1e3050;
+  --crim:#b85050;--crimbr:#d87878;--crimdim:rgba(184,80,80,.4);
+  --em:#7a9b85;--embr:#9bb8a3;
+  --iv:#e8edf4;--iv2:#c8cad0;--iv3:#7a92ab;--dim:#4a6080;
+  --amber:#c9943a;--amberbr:#e8b85a;--amberdim:rgba(201,148,58,.3);
+  --sl-blue:#5fa8ff;--sl-blue-dim:#3a6fa8;--sl-blue-bg:rgba(95,168,255,0.08);
+  --bg:#040c1a;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--void);color:var(--iv);font-family:'Rajdhani',sans-serif}
+.app{display:flex;flex-direction:column;height:100dvh}
+
+/* OPENER */
+#opener{position:fixed;inset:0;background:#000;z-index:999;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;font-family:'Share Tech Mono',monospace}
+#opener::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(201,204,209,.1) 0%,transparent 60%);pointer-events:none}
+.op-stars{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(159,200,255,.4) 1px,transparent 1.5px);background-size:90px 90px;opacity:0;animation:opStars 1s .1s ease forwards;mask-image:radial-gradient(ellipse at center,black 10%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at center,black 10%,transparent 75%)}
+@keyframes opStars{to{opacity:.35}}
+.op-scan{position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 3px,rgba(201,204,209,.03) 3px 4px);pointer-events:none;opacity:0;animation:opStars .6s .3s ease forwards}
+.sys-win{position:relative;z-index:5;width:min(360px,92vw);background:linear-gradient(180deg,rgba(4,12,26,.94),rgba(4,12,26,.97));border:1px solid #c9ccd1;box-shadow:0 0 0 1px rgba(201,204,209,.18),0 0 40px rgba(201,204,209,.4),inset 0 0 30px rgba(201,204,209,.08),0 30px 80px rgba(0,0,0,.8);opacity:0;transform:scale(.9);animation:swIn .35s .9s cubic-bezier(.4,1.4,.4,1) forwards;backdrop-filter:blur(6px)}
+@keyframes swIn{to{opacity:1;transform:scale(1)}}
+.sys-win::before,.sys-win::after{content:'';position:absolute;width:100%;height:1px;background:linear-gradient(90deg,transparent,#c9ccd1,transparent);box-shadow:0 0 8px #c9ccd1}
+.sys-win::before{top:-1px}.sys-win::after{bottom:-1px}
+.swc{position:absolute;width:12px;height:12px;border:2px solid #e8eaed;opacity:0;animation:swcIn .25s 1.05s ease forwards;filter:drop-shadow(0 0 4px #c9ccd1)}
+.swc.tl{top:-4px;left:-4px;border-right:none;border-bottom:none}
+.swc.tr{top:-4px;right:-4px;border-left:none;border-bottom:none}
+.swc.bl{bottom:-4px;left:-4px;border-right:none;border-top:none}
+.swc.br{bottom:-4px;right:-4px;border-left:none;border-top:none}
+@keyframes swcIn{to{opacity:1}}
+.sw-hd{display:flex;align-items:center;gap:8px;padding:9px 14px;background:linear-gradient(90deg,rgba(201,204,209,.16),rgba(201,204,209,.05));border-bottom:1px solid rgba(201,204,209,.35);position:relative}
+.sw-hex{color:#e8eaed;font-size:11px;text-shadow:0 0 6px #c9ccd1;animation:hexBlink 1.6s ease infinite}
+@keyframes hexBlink{0%,100%{opacity:.5}50%{opacity:1}}
+.sw-tt{flex:1;font-size:10px;letter-spacing:3px;color:#dceaff;font-weight:700;text-shadow:0 0 6px rgba(201,204,209,.5)}
+.sw-st{font-size:8px;color:#e8eaed;letter-spacing:2px;padding:2px 6px;border:1px solid rgba(201,204,209,.45);background:rgba(201,204,209,.07)}
+.sw-bd{padding:18px 18px 6px;color:#e8f2ff;font-family:'Share Tech Mono',monospace}
+.sw-l1{font-size:15px;font-weight:700;letter-spacing:1px;color:#fff;text-shadow:0 0 10px rgba(201,204,209,.8);min-height:22px;line-height:1.3}
+.sw-l2{font-size:11px;color:#b8d4ff;letter-spacing:.5px;margin-top:8px;min-height:18px;line-height:1.6}
+.sw-l3{font-size:10px;color:#e8eaed;letter-spacing:1px;margin-top:6px;min-height:14px;font-style:italic;opacity:.8}
+.sw-cur::after{content:'▮';color:#c9ccd1;animation:swCur .8s steps(2) infinite;margin-left:2px;text-shadow:0 0 8px #c9ccd1}
+@keyframes swCur{0%,49%{opacity:1}50%,100%{opacity:0}}
+.sw-dv{height:1px;background:linear-gradient(90deg,transparent,rgba(201,204,209,.55),transparent);margin:14px 0 10px;opacity:0;animation:swcIn .3s 2.8s ease forwards}
+.sw-stats{padding:0 18px 14px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;opacity:0;transform:translateY(6px);animation:swcIn .4s 2.8s ease forwards,swUp .4s 2.8s ease forwards}
+@keyframes swUp{to{transform:translateY(0)}}
+.sw-stat{padding:7px 8px;background:rgba(201,204,209,.06);border:1px solid rgba(201,204,209,.22);text-align:center;position:relative}
+.sw-stat::before{content:'';position:absolute;top:0;left:0;width:6px;height:1px;background:#e8eaed}
+.sw-stat::after{content:'';position:absolute;bottom:0;right:0;width:6px;height:1px;background:#e8eaed}
+.ss-l{font-size:8px;color:#7090c8;letter-spacing:1.5px;margin-bottom:3px}
+.ss-v{font-size:13px;font-weight:700;color:#fff;letter-spacing:1px;text-shadow:0 0 6px rgba(201,204,209,.5)}
+.ss-v.gold{color:#ffd97a;text-shadow:0 0 8px rgba(255,217,122,.5)}
+.ss-v.red{color:#f87878;text-shadow:0 0 8px rgba(248,120,120,.5)}
+.sw-arise{display:block;width:calc(100% - 36px);margin:6px 18px 18px;padding:14px 0;background:linear-gradient(180deg,rgba(201,204,209,.16),rgba(201,204,209,.28));border:1px solid #e8eaed;color:#fff;font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:800;letter-spacing:8px;cursor:pointer;position:relative;opacity:0;transform:scale(.96);animation:swcIn .3s 3.3s ease forwards,arP 1.8s 3.6s ease infinite;text-shadow:0 0 10px rgba(255,255,255,.7)}
+.sw-arise:hover{background:linear-gradient(180deg,rgba(201,204,209,.32),rgba(201,204,209,.5));box-shadow:0 0 24px rgba(201,204,209,.65)}
+.sw-arise::before,.sw-arise::after{content:'';position:absolute;top:50%;width:14px;height:14px;border:1.5px solid #e8eaed;transform:translateY(-50%) rotate(45deg);box-shadow:0 0 6px #c9ccd1}
+.sw-arise::before{left:14px}.sw-arise::after{right:14px}
+@keyframes arP{0%,100%{box-shadow:0 0 18px rgba(201,204,209,.45),inset 0 0 18px rgba(201,204,209,.15)}50%{box-shadow:0 0 36px rgba(201,204,209,.9),0 0 60px rgba(201,204,209,.45),inset 0 0 24px rgba(201,204,209,.28)}}
+#opener.dismissing{animation:opOut .5s cubic-bezier(.5,0,.7,.3) forwards}
+.sys-win.shatter{animation:swShatter .45s ease forwards}
+@keyframes swShatter{0%{transform:scale(1);filter:brightness(1)}40%{transform:scale(1.04);filter:brightness(2.5);box-shadow:0 0 60px #fff,0 0 120px #c9ccd1}100%{transform:scale(1.1);opacity:0;filter:brightness(3) blur(4px)}}
+@keyframes opOut{to{opacity:0}}
+
+/* HEADER */
+.hdr{flex-shrink:0;background:rgba(4,12,26,.97);backdrop-filter:blur(20px);border-bottom:1px solid var(--bd2);padding:10px 14px 8px}
+.hdr-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.hdr-id{display:flex;align-items:center;gap:9px}
+.hdr-av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--sl),var(--jin));display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff;border:2px solid var(--gold)}
+.hdr-name{font-size:14px;font-weight:800;color:var(--iv)}
+.hdr-rank{font-size:9px;font-weight:700;color:var(--amber);letter-spacing:2px;text-transform:uppercase}
+.hdr-r{display:flex;align-items:center;gap:9px}
+.age-badge{background:rgba(201,148,58,.15);border:1px solid var(--amberdim);border-radius:8px;padding:3px 9px;text-align:center}
+.age-lbl{font-size:9px;color:var(--iv3);display:block}
+.age-num{font-size:16px;font-weight:900;color:var(--amberbr);display:block;line-height:1}
+.month-chip{display:flex;align-items:center;gap:4px;background:var(--slab);border:1px solid var(--golddim);border-radius:8px;padding:3px 8px}
+.month-chip strong{font-size:11px;color:var(--gold);font-weight:700;letter-spacing:1px}
+.progress-row{margin-top:5px;display:flex;align-items:center;gap:8px}
+.prog-lbl{font-size:9px;color:var(--dim);white-space:nowrap}
+.prog-bar{flex:1;height:3px;background:var(--slab2);border-radius:2px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--amber),var(--amberbr));border-radius:2px;transition:width .8s}
+.prog-fill::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 30%,rgba(255,255,255,.3) 50%,transparent 70%);animation:shimmer 3s ease infinite}
+@keyframes shimmer{0%{transform:translateX(-100%)}100%{transform:translateX(200%)}}
+
+/* NAV */
+.content{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.bnav{flex-shrink:0;background:rgba(4,12,26,.98);backdrop-filter:blur(20px);border-top:1px solid var(--bd2);display:flex;overflow-x:auto;scrollbar-width:none;padding:4px;padding-bottom:max(6px,env(safe-area-inset-bottom))}
+.bnav::-webkit-scrollbar{display:none}
+.nav-btn{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 10px;cursor:pointer;border:none;background:none;border-radius:8px;min-width:54px;transition:all .2s}
+.nav-btn.active{background:rgba(201,148,58,.12);border-top:2px solid var(--amber)}
+.nav-icon{font-size:15px}
+.nav-label{font-size:8px;font-weight:700;color:var(--dim);letter-spacing:.5px;text-transform:uppercase}
+.nav-btn.active .nav-label{color:var(--amberbr)}
+
+/* SECTIONS */
+.sec{display:none;padding:14px 13px 50px;animation:secIn .3s ease}
+.sec.active{display:block}
+@keyframes secIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* CARDS */
+.card{background:var(--slab);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px;position:relative;overflow:hidden}
+.card2{background:var(--slab2);border:1px solid var(--bd2);border-radius:12px;padding:12px;margin-bottom:10px}
+.card-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.ct{font-size:10px;font-weight:700;color:var(--dim);letter-spacing:2px;text-transform:uppercase}
+.cbadge{font-size:10px;font-weight:600;padding:2px 7px;border-radius:6px}
+.cb-amber{color:var(--amberbr);background:rgba(201,148,58,.15);border:1px solid var(--amberdim)}
+.cb-red{color:var(--crimbr);background:rgba(184,80,80,.12);border:1px solid var(--crimdim)}
+.cb-green{color:var(--embr);background:rgba(122,155,133,.12);border:1px solid rgba(122,155,133,.3)}
+.cb-blue{color:var(--jinbr);background:rgba(122,146,171,.12);border:1px solid rgba(122,146,171,.3)}
+.st{font-size:20px;font-weight:800;color:var(--iv);letter-spacing:-.5px;margin-bottom:3px}
+.ss{font-size:11px;color:var(--iv3);margin-bottom:12px;line-height:1.5}
+
+/* TRUTH CARD */
+.truth-card{background:linear-gradient(135deg,rgba(184,80,80,.12),rgba(184,80,80,.05));border:1px solid rgba(184,80,80,.35);border-radius:14px;padding:16px;margin-bottom:14px;position:relative}
+.truth-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:linear-gradient(180deg,var(--crim),transparent);border-radius:2px 0 0 2px}
+.truth-num{font-size:9px;font-weight:700;color:var(--crimbr);letter-spacing:3px;text-transform:uppercase;margin-bottom:6px}
+.truth-headline{font-size:15px;font-weight:800;color:#fff;margin-bottom:8px;line-height:1.3}
+.truth-body{font-size:12px;color:var(--iv3);line-height:1.7}
+.truth-body strong{color:var(--iv2);font-weight:700}
+
+/* PILLAR CARD */
+.pillar-card{border-radius:14px;padding:16px;margin-bottom:12px;position:relative;overflow:hidden}
+.p-money{background:linear-gradient(135deg,rgba(201,148,58,.14),rgba(201,148,58,.04));border:1px solid rgba(201,148,58,.3)}
+.p-brand{background:linear-gradient(135deg,rgba(95,168,255,.12),rgba(95,168,255,.03));border:1px solid rgba(95,168,255,.25)}
+.p-patience{background:linear-gradient(135deg,rgba(122,155,133,.12),rgba(122,155,133,.03));border:1px solid rgba(122,155,133,.3)}
+.p-sons{background:linear-gradient(135deg,rgba(201,204,209,.1),rgba(201,204,209,.02));border:1px solid rgba(201,204,209,.2)}
+.p-body{background:linear-gradient(135deg,rgba(184,80,80,.1),rgba(184,80,80,.02));border:1px solid rgba(184,80,80,.2)}
+.pillar-hd{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.pillar-icon{font-size:22px}
+.pillar-title{font-size:16px;font-weight:800;color:var(--iv)}
+.pillar-sub{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+.p-money .pillar-sub{color:var(--amberbr)}
+.p-brand .pillar-sub{color:var(--sl-blue)}
+.p-patience .pillar-sub{color:var(--embr)}
+.p-sons .pillar-sub{color:var(--goldbr)}
+.p-body .pillar-sub{color:var(--crimbr)}
+.pillar-body{font-size:12px;color:var(--iv3);line-height:1.7;margin-bottom:10px}
+.pillar-body strong{color:var(--iv2)}
+
+/* RULES */
+.rule-list{list-style:none}
+.rule-item{display:flex;align-items:flex-start;gap:8px;padding:6px 0;border-bottom:1px solid var(--ghost2);font-size:12px;color:var(--iv2);line-height:1.5}
+.rule-item:last-child{border-bottom:none}
+.rule-item::before{content:'◆';font-size:7px;color:var(--amber);margin-top:4px;flex-shrink:0}
+
+/* WEEK TABLE */
+.week-block{border-radius:12px;padding:14px;margin-bottom:10px;border:1px solid var(--bd)}
+.w1{background:linear-gradient(135deg,rgba(184,80,80,.1),rgba(4,12,26,.8))}
+.w2{background:linear-gradient(135deg,rgba(201,148,58,.1),rgba(4,12,26,.8))}
+.w3{background:linear-gradient(135deg,rgba(95,168,255,.08),rgba(4,12,26,.8))}
+.w4{background:linear-gradient(135deg,rgba(122,155,133,.1),rgba(4,12,26,.8))}
+.week-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.week-name{font-size:14px;font-weight:800;color:var(--iv)}
+.week-dates{font-size:10px;color:var(--dim);font-family:'Share Tech Mono',monospace}
+.week-focus{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+.w1 .week-focus{color:var(--crimbr)}
+.w2 .week-focus{color:var(--amberbr)}
+.w3 .week-focus{color:var(--sl-blue)}
+.w4 .week-focus{color:var(--embr)}
+.week-items{font-size:12px;color:var(--iv3);line-height:1.8}
+.week-items span{display:block;padding:2px 0;border-bottom:1px dashed rgba(255,255,255,.05)}
+.week-items span::before{content:'→ ';color:var(--dim)}
+
+/* DAILY */
+.time-block{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--ghost2)}
+.time-block:last-child{border-bottom:none}
+.tb-time{font-size:11px;font-weight:700;color:var(--amber);font-family:'Share Tech Mono',monospace;min-width:50px;margin-top:2px}
+.tb-body{flex:1}
+.tb-title{font-size:13px;font-weight:700;color:var(--iv);margin-bottom:2px}
+.tb-sub{font-size:11px;color:var(--iv3);line-height:1.5}
+
+/* SHELBY PROTOCOL */
+.trigger-card{background:rgba(184,80,80,.08);border:1px solid rgba(184,80,80,.25);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.trigger-label{font-size:9px;font-weight:700;color:var(--crimbr);letter-spacing:2px;text-transform:uppercase;margin-bottom:4px}
+.trigger-text{font-size:12px;color:var(--iv2);line-height:1.5}
+.response-card{background:rgba(122,155,133,.08);border:1px solid rgba(122,155,133,.25);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.response-label{font-size:9px;font-weight:700;color:var(--embr);letter-spacing:2px;text-transform:uppercase;margin-bottom:4px}
+.response-text{font-size:12px;color:var(--iv2);line-height:1.5}
+
+/* LAWS */
+.law-num{font-size:32px;font-weight:900;color:rgba(201,148,58,.2);font-family:'Share Tech Mono',monospace;line-height:1;margin-bottom:2px}
+.law-title{font-size:14px;font-weight:800;color:var(--iv);margin-bottom:5px}
+.law-body{font-size:12px;color:var(--iv3);line-height:1.6}
+
+/* METRICS */
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.mg3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:12px}
+.met{background:var(--slab2);border:1px solid var(--bd);border-radius:12px;padding:11px;text-align:center}
+.mv{font-size:20px;font-weight:800;color:var(--iv)}
+.ml{font-size:9px;color:var(--dim);font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-top:2px}
+.ms{font-size:10px;color:var(--em);margin-top:2px}
+
+/* TABS */
+.itabs{display:flex;gap:4px;margin-bottom:12px;overflow-x:auto;scrollbar-width:none}
+.itabs::-webkit-scrollbar{display:none}
+.itab{flex:0 0 auto;padding:5px 12px;background:var(--slab2);border-radius:7px;font-size:10px;font-weight:700;color:var(--dim);cursor:pointer;letter-spacing:.5px;text-transform:uppercase;transition:all .2s;border:1px solid var(--bd)}
+.itab.active{background:var(--sldim);color:var(--goldbr);border-color:var(--golddim)}
+.ipanel{display:none}
+.ipanel.active{display:block}
+
+/* MISC */
+.sep{height:1px;background:linear-gradient(90deg,transparent,var(--bd2),transparent);margin:14px 0}
+.tag{display:inline-block;font-size:9px;font-weight:700;padding:2px 7px;border-radius:4px;letter-spacing:.5px;text-transform:uppercase;margin-right:4px;margin-bottom:4px}
+.tag-red{background:rgba(184,80,80,.15);color:var(--crimbr);border:1px solid rgba(184,80,80,.3)}
+.tag-amber{background:rgba(201,148,58,.15);color:var(--amberbr);border:1px solid rgba(201,148,58,.3)}
+.tag-green{background:rgba(122,155,133,.15);color:var(--embr);border:1px solid rgba(122,155,133,.3)}
+.tag-blue{background:rgba(95,168,255,.1);color:var(--sl-blue);border:1px solid rgba(95,168,255,.25)}
+.warning-box{background:rgba(201,148,58,.08);border:1px solid rgba(201,148,58,.3);border-radius:10px;padding:12px;margin-bottom:10px;font-size:12px;color:var(--iv2);line-height:1.6}
+.warning-box strong{color:var(--amberbr);display:block;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px}
+input[type=range]{width:100%;accent-color:var(--amber)}
+.tracker-row{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--ghost2);font-size:12px}
+.tracker-row:last-child{border-bottom:none}
+.t-label{color:var(--iv2);flex:1}
+.t-val{color:var(--amberbr);font-weight:700;font-family:'Share Tech Mono',monospace;font-size:13px}
+.check-btn{width:24px;height:24px;border-radius:7px;border:2px solid var(--bd2);background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;font-size:12px;color:transparent}
+.check-btn.done{background:var(--em);border-color:var(--em);color:#fff}
+.ghost2{background:var(--slab2)}
+</style>
+</head>
+<body>
+
+<!-- OPENER -->
+<div id="opener" onclick="dismissOpener()">
+  <div class="op-stars"></div>
+  <div class="op-scan"></div>
+  <div class="sys-win">
+    <div class="swc tl"></div><div class="swc tr"></div>
+    <div class="swc bl"></div><div class="swc br"></div>
+    <div class="sw-hd">
+      <span class="sw-hex">◈</span>
+      <span class="sw-tt">SOVEREIGN SYSTEM NOTIFICATION</span>
+      <span class="sw-st">LVL 25</span>
+    </div>
+    <div class="sw-bd">
+      <div class="sw-l1" id="op-l1"></div>
+      <div class="sw-l2" id="op-l2"></div>
+      <div class="sw-l3" id="op-l3"></div>
+    </div>
+    <div class="sw-dv"></div>
+    <div class="sw-stats">
+      <div class="sw-stat"><div class="ss-l">AGE</div><div class="ss-v gold">25</div></div>
+      <div class="sw-stat"><div class="ss-l">MONTH</div><div class="ss-v">JUNE</div></div>
+      <div class="sw-stat"><div class="ss-l">STATUS</div><div class="ss-v red">PIVOT</div></div>
+    </div>
+    <button class="sw-arise" onclick="dismissOpener()">ENTER</button>
+  </div>
+</div>
+
+<!-- APP -->
+<div class="app" id="mainApp" style="opacity:0">
+  <!-- HEADER -->
+  <div class="hdr">
+    <div class="hdr-top">
+      <div class="hdr-id">
+        <div class="hdr-av">K</div>
+        <div>
+          <div class="hdr-name">KING</div>
+          <div class="hdr-rank">JUNE BLUEPRINT — YEAR 25</div>
+        </div>
+      </div>
+      <div class="hdr-r">
+        <div class="month-chip"><strong>JUNE '26</strong></div>
+        <div class="age-badge"><span class="age-lbl">AGE</span><span class="age-num">25</span></div>
+      </div>
+    </div>
+    <div class="progress-row">
+      <span class="prog-lbl">JUNE COMPLETION</span>
+      <div class="prog-bar"><div class="prog-fill" id="monthProg" style="width:3%"></div></div>
+      <span class="prog-lbl" id="progText">DAY 1</span>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- MIRROR TAB -->
+    <div class="sec active" id="sec-mirror">
+      <div class="card" style="background:linear-gradient(135deg,rgba(184,80,80,.12),rgba(4,12,26,.9));border-color:rgba(184,80,80,.35)">
+        <div class="ct" style="color:var(--crimbr);margin-bottom:6px">◈ THE REAL ASSESSMENT</div>
+        <div class="st">What Your Answers Actually Say</div>
+        <div class="ss">This is the mirror. Not a pep talk. What the 50 questions actually revealed about the current state of your life.</div>
+      </div>
+
+      <div class="truth-card">
+        <div class="truth-num">TRUTH 01 — THE CORE TRAP</div>
+        <div class="truth-headline">Your environment is the source of 80% of your problems.</div>
+        <div class="truth-body">3 years in someone else's house, in Paterson, with your BM and her family. Every reactive episode, every triggered emotion, every moment you couldn't be patient — trace it back and it leads there. <strong>You're not impatient. You're in constant proximity to a stimulus that overrides your self-control.</strong> You can't out-discipline a poisoned environment. The urgency around Ivy Green isn't about comfort — it's about psychological survival.</div>
+      </div>
+
+      <div class="truth-card">
+        <div class="truth-num">TRUTH 02 — THE INCOME GAP IS REAL</div>
+        <div class="truth-headline">$1,500–2,600/month and you're not even tracking it precisely.</div>
+        <div class="truth-body">You proved $120K at 22. You're 25 now and earning less. <strong>That gap isn't a lack of talent — it's a systems and focus problem compounded by life circumstances.</strong> You said it yourself: systems problem, belief problem, "5 kids at 22 in a different environment." But the difference between 22 and now is that now you have SOVEREIGN, you have the awareness, and you have June. Not tracking your income means you're flying blind on the only metric that moves you out of Paterson.</div>
+      </div>
+
+      <div class="truth-card">
+        <div class="truth-num">TRUTH 03 — VELDT IS A GHOST SHIP</div>
+        <div class="truth-headline">Zero revenue. Taking up mental real estate. It's not an agency yet.</div>
+        <div class="truth-body"><strong>Saying "Veldt isn't real" is the most honest thing you said in 50 answers.</strong> A brand name and a roster without revenue is a project. Not an agency. You're spending cognitive bandwidth on a structure that isn't paying you. For June, Veldt is paused — officially — until your personal brand generates income first. Build the proof of concept on yourself before you sign other people onto your system.</div>
+      </div>
+
+      <div class="truth-card">
+        <div class="truth-num">TRUTH 04 — THE FEAR WEARING A MASK</div>
+        <div class="truth-headline">You're almost narcissistically confident — but you listed self-belief as a top-3 blocker.</div>
+        <div class="truth-body">Those two things can't both be fully true. What's actually happening: <strong>your surface confidence is real, but it's performance confidence</strong> — the kind that shows up in DMs, in plans, in 163KB operating systems. The kind that doesn't show up is the courage to put your face and your real name and your real story publicly on the internet. You told your father on your birthday you need to get over all fears. That conversation happened for a reason. June is when that starts.</div>
+      </div>
+
+      <div class="truth-card">
+        <div class="truth-num">TRUTH 05 — THE RELATIONSHIP TAX</div>
+        <div class="truth-headline">You're paying a tax on every single area of your life to maintain the image of a family.</div>
+        <div class="truth-body">Your words: "negatively impacts almost everything." Mental, financial, emotional, parenting energy, focus. <strong>Staying for the image of a family is one of the most expensive decisions a man can make.</strong> The question isn't whether to forgive. The question is whether the arrangement — living in the same space, operating inside her family's home — is compatible with becoming who you need to be. You already know the answer. The work is in executing it safely and with your sons protected.</div>
+      </div>
+
+      <div class="truth-card">
+        <div class="truth-num">TRUTH 06 — SYSTEM BUILDING AS AVOIDANCE</div>
+        <div class="truth-headline">"Constantly building systems" is the thing stealing the most time.</div>
+        <div class="truth-body">SOVEREIGN is a masterpiece. And it can become the thing you use to feel productive without generating revenue. <strong>The two levers that move money are posting and DMing.</strong> That's it. Every hour in June not spent on those two things needs a justification. Building systems is maintenance. Posting and DMing is offense. You've been playing defense while calling it preparation.</div>
+      </div>
+
+      <div class="sep"></div>
+      <div style="font-size:11px;color:var(--dim);text-align:center;padding:4px">
+        JUNE ISN'T ABOUT ADDITION — IT'S ABOUT ELIMINATION
+      </div>
+    </div>
+
+    <!-- PILLARS TAB -->
+    <div class="sec" id="sec-pillars">
+      <div class="card">
+        <div class="ct" style="margin-bottom:6px">◈ THE 5 PILLARS OF JUNE</div>
+        <div class="st">What Gets Attacked This Month</div>
+        <div class="ss">Five focused missions. Not twenty. Not a hundred. These five. Everything else is secondary.</div>
+      </div>
+
+      <div class="pillar-card p-money">
+        <div class="pillar-hd">
+          <span class="pillar-icon">💰</span>
+          <div><div class="pillar-title">PILLAR 1 — MONEY</div><div class="pillar-sub">The $5K Protocol</div></div>
+        </div>
+        <div class="pillar-body">
+          Your stated goal: <strong>$5,000 in the bank by end of June.</strong> That's the one financial milestone that proves something has shifted. Right now you're at somewhere between $0–$5K with no tracking. That changes today.
+        </div>
+        <ul class="rule-list">
+          <li class="rule-item">Open a dedicated savings account this week. Label it IVY GREEN FUND.</li>
+          <li class="rule-item">Track every dollar in and out. Even $20 DoorDash is logged. No exceptions.</li>
+          <li class="rule-item">Revenue target: $3,500 minimum for June. Push for $4,500. The gap to $5K is made up from cutting spend (weed gone = ~$200-400 freed).</li>
+          <li class="rule-item">Your single income lever for June: direct sales. DMs. Identify your offer, post content, close in DMs. This is the only proven path you have documented proof of.</li>
+          <li class="rule-item">Weekly financial check-in every Sunday. 15 minutes. Income logged, expenses logged, bank balance noted.</li>
+          <li class="rule-item">No new subscriptions, tools, or services without a clear revenue link.</li>
+        </ul>
+      </div>
+
+      <div class="pillar-card p-brand">
+        <div class="pillar-hd">
+          <span class="pillar-icon">📡</span>
+          <div><div class="pillar-title">PILLAR 2 — BRAND</div><div class="pillar-sub">Launch @imkingtate</div></div>
+        </div>
+        <div class="pillar-body">
+          You've been building in the shadows. The NSFW work isn't your brand — your <strong>story</strong> is your brand. 25 years old, two sons, $120K proven, building an empire from Paterson, NJ. That story is valuable to someone who's exactly where you were. Veldt is paused. @imkingtate is the mission.
+        </div>
+        <ul class="rule-list">
+          <li class="rule-item">1 piece of content per day minimum. Voice memo → transcript → post if friction is too high.</li>
+          <li class="rule-item">First 7 posts: your story. Who you are, where you started, what you're building, why the father angle matters, the direct sales proof, the system you built, the vision. This is the foundation.</li>
+          <li class="rule-item">Don't perform. Document. You don't need a persona — you need honesty in public. Thomas Shelby doesn't perform, he reveals.</li>
+          <li class="rule-item">DM 10 people per day in your target market. This is non-negotiable. It's how you made $120K at 22 and it still works.</li>
+          <li class="rule-item">By June 30: 30 pieces of content published. That's the deliverable.</li>
+        </ul>
+      </div>
+
+      <div class="pillar-card p-patience">
+        <div class="pillar-hd">
+          <span class="pillar-icon">🧊</span>
+          <div><div class="pillar-title">PILLAR 3 — PATIENCE</div><div class="pillar-sub">The Shelby Protocol</div></div>
+        </div>
+        <div class="pillar-body">
+          Thomas Shelby doesn't react. He <strong>decides</strong>. The difference between you now and who you want to be isn't the absence of triggers — it's what you do in the 3 seconds between trigger and response. That window is where your identity lives.
+        </div>
+        <ul class="rule-list">
+          <li class="rule-item">IDENTIFY your two main triggers: your BM and your sons' behavior. Both are known. You can prepare for known triggers.</li>
+          <li class="rule-item">THE 3-SECOND RULE: Before any response to a trigger, 3 full seconds of silence. No exceptions. Even if it feels weak. It isn't. It's tactical.</li>
+          <li class="rule-item">With your sons: lower your voice instead of raising it. A quiet voice creates more compliance than volume — and it models the behavior you want them to have.</li>
+          <li class="rule-item">With your BM: you do not need to win arguments. You need to exit the situation safely and return when calm. Disengagement is not defeat. It's strategy.</li>
+          <li class="rule-item">Daily end-of-day audit: did I react or decide today? No journaling required — just a yes/no in SOVEREIGN.</li>
+        </ul>
+      </div>
+
+      <div class="pillar-card p-sons">
+        <div class="pillar-hd">
+          <span class="pillar-icon">👑</span>
+          <div><div class="pillar-title">PILLAR 4 — SONS</div><div class="pillar-sub">The Father Protocol</div></div>
+        </div>
+        <div class="pillar-body">
+          You want them to see a superhero. A superhero isn't absent or exhausted — he's <strong>intentional with the time he has.</strong> You don't need more hours with them. You need better hours. One moment of pure presence is worth more than 3 hours of half-distracted proximity.
+        </div>
+        <ul class="rule-list">
+          <li class="rule-item">ONE intentional act per day with each son. Not expensive. Not planned. Present. Eye contact. A game. A laugh. Something they'll encode.</li>
+          <li class="rule-item">ONE family outing in June with your extended family. Not optional. You named this yourself — reconnecting them to your side. Put it on the calendar this week.</li>
+          <li class="rule-item">No phone in their direct presence for minimum 30 minutes per interaction. This is hard. Do it anyway.</li>
+          <li class="rule-item">Start teaching something. Even at their age — how to brush teeth, how to put things away, how to say please. You want dominant sons — dominance is taught, not inherited.</li>
+          <li class="rule-item">Write one letter to each of them in SOVEREIGN this month. Not for now. For later. It's a practice that compounds.</li>
+        </ul>
+      </div>
+
+      <div class="pillar-card p-body">
+        <div class="pillar-hd">
+          <span class="pillar-icon">⚡</span>
+          <div><div class="pillar-title">PILLAR 5 — BODY & MIND</div><div class="pillar-sub">The 180 Protocol</div></div>
+        </div>
+        <div class="pillar-body">
+          PPL structure is solid — you just need consistency and food. <strong>Weed-free June is the biggest mental upgrade you can make this month</strong> — not as punishment but because you need clarity that isn't dependent on a substance. Your stress needs a new outlet.
+        </div>
+        <ul class="rule-list">
+          <li class="rule-item">WEED FREE JUNE: you already committed. Lock it in. This is financial ($200-400 freed), mental (clearer baseline), and identity (not needing it to function).</li>
+          <li class="rule-item">Replace the smoke session with 10 minutes of physical output: walk, shadowbox, pushups. Move the stress through the body, not around it.</li>
+          <li class="rule-item">Eat more. You said it yourself. Caloric surplus for the 180 physique. Track protein — minimum 160g per day. Nothing else matters more for body composition.</li>
+          <li class="rule-item">Sleep: ashwagandha + melatonin + Vitamin D stack already in place. Add: no screens 30 minutes before bed. Replace with SOVEREIGN journaling or planning. Your sleep improves, your patience improves — they are the same system.</li>
+          <li class="rule-item">Sunlight first 10 minutes of the day. Circadian anchor. Mood stabilizer. Free.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- WEEK TAB -->
+    <div class="sec" id="sec-week">
+      <div class="card">
+        <div class="ct" style="margin-bottom:6px">◈ WEEK-BY-WEEK JUNE BREAKDOWN</div>
+        <div class="st">30 Days. 4 Weeks. One Direction.</div>
+        <div class="ss">Each week has a primary focus word. That word governs what gets prioritized when trade-offs happen.</div>
+      </div>
+
+      <div class="week-block w1">
+        <div class="week-hd">
+          <div class="week-name">WEEK 1 — DETOX</div>
+          <div class="week-dates">JUN 1 – 7</div>
+        </div>
+        <div class="week-focus">PRIMARY FOCUS: KILL THE NOISE</div>
+        <div class="week-items">
+          <span>Officially pause Veldt. Write the note in SOVEREIGN: "Veldt is dormant until @imkingtate generates $X."</span>
+          <span>Open the Ivy Green Fund savings account.</span>
+          <span>Do your first financial audit: every dollar in and out from last 30 days.</span>
+          <span>Post content pieces 1–7 on @imkingtate (your story arc).</span>
+          <span>Begin DM outreach: 10/day every day.</span>
+          <span>First weed-free 7 days. Note the mental differences. Log them.</span>
+          <span>Schedule the family outing for later in the month — date set, not flexible.</span>
+          <span>Do something physical with each son this week.</span>
+        </div>
+      </div>
+
+      <div class="week-block w2">
+        <div class="week-hd">
+          <div class="week-name">WEEK 2 — OFFENSE</div>
+          <div class="week-dates">JUN 8 – 14</div>
+        </div>
+        <div class="week-focus">PRIMARY FOCUS: GENERATE REVENUE</div>
+        <div class="week-items">
+          <span>Content pieces 8–14 published. Move from story to value — what do you know that your audience needs?</span>
+          <span>Convert DMs to first sale attempt. Not a pitch — a conversation that ends in an offer.</span>
+          <span>First $500+ deposit into Ivy Green Fund.</span>
+          <span>Patience audit: track every triggered moment this week. Where, who, what time of day.</span>
+          <span>Identify the pattern in your triggers — time of day, energy level, hunger, sleep quality.</span>
+          <span>Son milestone: teach something specific to each boy this week.</span>
+          <span>Write Letter #1 to Amour in SOVEREIGN.</span>
+        </div>
+      </div>
+
+      <div class="week-block w3">
+        <div class="week-hd">
+          <div class="week-name">WEEK 3 — PROOF</div>
+          <div class="week-dates">JUN 15 – 21</div>
+        </div>
+        <div class="week-focus">PRIMARY FOCUS: STACK THE WINS</div>
+        <div class="week-items">
+          <span>Content pieces 15–21. Start showing results: "this is what's changing" content performs best at week 3.</span>
+          <span>Revenue checkpoint: are you on track for $3,500 month? Adjust DM volume if not.</span>
+          <span>Family outing with your extended family — this week or next. Non-negotiable.</span>
+          <span>Mid-month financial review: Ivy Green Fund balance, burn rate, projection to June 30.</span>
+          <span>Patience: after 2 weeks of tracking triggers, implement the 3-second rule in the specific moments you've identified.</span>
+          <span>Write Letter #1 to Sire in SOVEREIGN.</span>
+          <span>Body check-in: weight, energy, physique progress. Log it.</span>
+        </div>
+      </div>
+
+      <div class="week-block w4">
+        <div class="week-hd">
+          <div class="week-name">WEEK 4 — CLOSE</div>
+          <div class="week-dates">JUN 22 – 30</div>
+        </div>
+        <div class="week-focus">PRIMARY FOCUS: FINISH AND ASSESS</div>
+        <div class="week-items">
+          <span>Content pieces 22–30. You'll know by now what's resonating — go deeper on that.</span>
+          <span>Final push on revenue: close everything in pipeline before June 30.</span>
+          <span>Final deposit to Ivy Green Fund — the goal is $5K total. If you're at $3K, name what you'd have needed to do differently.</span>
+          <span>Write your June review in SOVEREIGN Chronicle. What was killed, what was built, what surprised you.</span>
+          <span>Plan July: housing search moves from passive to aggressive. What specific steps toward Ivy Green or out of Paterson?</span>
+          <span>Patience grade: out of 30 days, how many did you decide instead of react?</span>
+          <span>Sons: what did you teach them this month? What did they teach you?</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAILY TAB -->
+    <div class="sec" id="sec-daily">
+      <div class="card">
+        <div class="ct" style="margin-bottom:6px">◈ THE DAILY OPERATING SYSTEM</div>
+        <div class="st">What Every Day Looks Like</div>
+        <div class="ss">Not rigid — directional. The sequence matters more than the exact times.</div>
+      </div>
+
+      <div class="itabs">
+        <button class="itab active" onclick="si('daily','morning',this)">MORNING</button>
+        <button class="itab" onclick="si('daily','midday',this)">MIDDAY</button>
+        <button class="itab" onclick="si('daily','evening',this)">EVENING</button>
+        <button class="itab" onclick="si('daily','shelby',this)">SHELBY</button>
+      </div>
+
+      <div class="ipanel active" id="daily-morning">
+        <div class="card2">
+          <div class="card-hd"><span class="ct">THE FIRST HOUR</span><span class="cbadge cb-amber">NON-NEGOTIABLE</span></div>
+          <div class="time-block">
+            <div class="tb-time">0:00</div>
+            <div class="tb-body"><div class="tb-title">WAKE — SUNLIGHT FIRST</div><div class="tb-sub">Before the phone. Before the world. 10 minutes outside or near a window. Circadian anchor. This is when your cortisol should peak — not at 11am when you check your phone. This one habit will improve your sleep, mood, and patience more than almost anything else.</div></div>
+          </div>
+          <div class="time-block">
+            <div class="tb-time">+10m</div>
+            <div class="tb-body"><div class="tb-title">HYDRATE + SUPPLEMENTS</div><div class="tb-sub">Water immediately. Ashwagandha (morning), Vitamin D, anything else in your stack. Take them before you eat so you remember. The body you want starts here, not at the gym.</div></div>
+          </div>
+          <div class="time-block">
+            <div class="tb-time">+20m</div>
+            <div class="tb-body"><div class="tb-title">SOVEREIGN — DAILY BRIEF</div><div class="tb-sub">3 minutes in SOVEREIGN. Check your three priorities for today. What are the two things that, if done, make the day a win? Write them. Not 10. Two. This stops the productive-but-not-productive trap.</div></div>
+          </div>
+          <div class="time-block">
+            <div class="tb-time">+30m</div>
+            <div class="tb-body"><div class="tb-title">CONTENT CREATION</div><div class="tb-sub">First creative work before the world interrupts. Even 20 minutes. Write the post, record the voice memo, draft the caption. Morning brain is the clearest brain. Don't waste it on consumption.</div></div>
+          </div>
+          <div class="time-block">
+            <div class="tb-time">+60m</div>
+            <div class="tb-body"><div class="tb-title">DMs — 10 MINIMUM</div><div class="tb-sub">Start the outreach before you do anything else "productive." This is the revenue engine. 10 DMs per day = 300 per month = your conversion rate × your offer price = your income. Math is simple. The doing is the hard part.</div></div>
+          </div>
+        </div>
+        <div class="warning-box">
+          <strong>⚠ THE ONE RULE</strong>
+          Do not check social media for consumption before completing the content and DM block. Consume after you produce. Not before.
+        </div>
+      </div>
+
+      <div class="ipanel" id="daily-midday">
+        <div class="card2">
+          <div class="card-hd"><span class="ct">THE WORK WINDOW</span><span class="cbadge cb-blue">OFFENSIVE HOURS</span></div>
+          <div class="time-block">
+            <div class="tb-time">MID</div>
+            <div class="tb-body"><div class="tb-title">DEEP WORK BLOCK — 90 MIN</div><div class="tb-sub">One thing. One tab. Phone face down. This is where you build the actual offer, the sales sequence, the system that converts. If you're unsure what to do here: ask yourself "what would move money in the next 30 days?" Do that thing.</div></div>
+          </div>
+          <div class="time-block">
+            <div class="tb-time">+90m</div>
+            <div class="tb-body"><div class="tb-title">EAT — CALORIC SURPLUS</div><div class="tb-sub">This is the 180 goal. You said you need to eat more. Midday is when most people skip or under-eat. Don't. 40-50g protein minimum in this meal. Your workout performance, mood, and patience are all downstream of nutrition.</div></div>
+          </div>
+          <div class="time-block">
+            <div class="tb-time">+2hr</div>
+            <div class="tb-body"><div class="tb-title">TRAIN</div><div class="tb-sub">PPL structure is already in place. Protect this block. Training is the one hour of the day that is entirely yours. Nobody can interrupt it. It's also the replacement for the smoke session — physical output metabolizes stress.</div></div>
+          </div>
+          <div class="time-block">
+            <div class="tb-time">+3hr</div>
+            <div class="tb-body"><div class="tb-title">DM FOLLOW-UPS + ENGAGEMENT</div><div class="tb-sub">Check responses from morning DMs. Reply. Push conversations forward. Comment on content in your niche — this builds inbound interest for @imkingtate without ad spend.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ipanel" id="daily-evening">
+        <div class="card2">
+          <div class="card-hd"><span class="ct">THE CLOSE OF DAY</span><span class="cbadge cb-green">RECOVERY + SONS</span></div>
+          <div class="time-block">
+            <div class="tb-time">EVE</div>
+            <div class="tb-body"><div class="tb-title">SON TIME — FULLY PRESENT</div><div class="tb-sub">Phone away. Not face-down — away. 30–60 minutes of full presence with Amour and Sire. Whatever they're doing, you're in it with them. This is non-negotiable. The superhero they need doesn't just provide — he shows up.</div></div>
+          </div>
+          <div class="time-block">
+            <div class="tb-time">+1hr</div>
+            <div class="tb-body"><div class="tb-title">SOVEREIGN — DAILY AUDIT</div><div class="tb-sub">5 minutes. Did you react or decide today? Did your two priorities get done? What was your income activity today? Log it. Don't overthink it. This is the difference between someone who has a system and someone who uses one.</div></div>
+          </div>
+          <div class="time-block">
+            <div class="tb-time">NIGHT</div>
+            <div class="tb-body"><div class="tb-title">WIND DOWN — NO SCREENS</div><div class="tb-sub">30 minutes before sleep: no phone. Melatonin. Read, plan tomorrow, or just let the brain decompress. The sleep you get tonight determines the patience you have tomorrow. These are the same system.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ipanel" id="daily-shelby">
+        <div class="card2">
+          <div class="card-hd"><span class="ct">THE SHELBY PROTOCOL</span><span class="cbadge cb-red">PATIENCE SYSTEM</span></div>
+          <div style="font-size:12px;color:var(--iv3);line-height:1.7;margin-bottom:12px">Thomas Shelby doesn't suppress emotion. He <strong style="color:var(--iv2)">processes it in real time, silently, and responds from a position of power</strong>. The goal isn't to feel nothing — it's to never let what you feel determine what you do next.</div>
+        </div>
+        <div class="trigger-card">
+          <div class="trigger-label">TRIGGER — BM INTERACTION</div>
+          <div class="trigger-text">When she says or does something designed to provoke. When the conversation escalates. When you feel the impulse to win the argument.</div>
+        </div>
+        <div class="response-card">
+          <div class="response-label">THE RESPONSE</div>
+          <div class="response-text">3 seconds of silence. Then one of three options: (1) Agree to disagree and physically remove yourself from the space. (2) Respond with one sentence, calmly, then stop. (3) Say "I'll come back to this" and leave. You are not trying to change her. You are trying to protect your energy for what matters.</div>
+        </div>
+        <div class="trigger-card">
+          <div class="trigger-label">TRIGGER — SONS' BEHAVIOR</div>
+          <div class="trigger-text">When they're not listening, when stress is already high, when you feel the volume rising in your chest before it leaves your mouth.</div>
+        </div>
+        <div class="response-card">
+          <div class="response-label">THE RESPONSE</div>
+          <div class="response-text">Lower your voice. Not raise it. Get to their level physically — crouch down. Make eye contact. Speak once, clearly. "This is what we're doing." Then hold the line calmly. A child who watches their father stay calm under pressure learns that power doesn't require volume.</div>
+        </div>
+        <div class="trigger-card">
+          <div class="trigger-label">TRIGGER — FINANCIAL IMPATIENCE</div>
+          <div class="trigger-text">When money is slow, when a deal doesn't close, when the $5K feels like a mountain, when you want to make a desperate move.</div>
+        </div>
+        <div class="response-card">
+          <div class="response-label">THE RESPONSE</div>
+          <div class="response-text">Return to the math. Not the feeling — the math. What is your conversion rate on DMs? What do you need to close this week? Work the known formula instead of improvising under pressure. Desperation in sales is felt by the person you're selling to. Patience in your financial approach is a competitive advantage.</div>
+        </div>
+        <div class="warning-box" style="margin-top:10px">
+          <strong>THE SHELBY PRINCIPLE</strong>
+          The most dangerous man in the room is the one who never needs to raise his voice to be taken seriously. That composure isn't natural — it's built in the moments nobody sees.
+        </div>
+      </div>
+    </div>
+
+    <!-- LAWS TAB -->
+    <div class="sec" id="sec-laws">
+      <div class="card">
+        <div class="ct" style="margin-bottom:6px">◈ THE JUNE LAWS</div>
+        <div class="st">Personal Operating Code</div>
+        <div class="ss">Not goals. Not tasks. These are laws — internal rules that govern behavior before you even have to think about it. Read them every morning of June.</div>
+      </div>
+
+      <div class="card2" style="margin-bottom:10px">
+        <div class="law-num">I</div>
+        <div class="law-title">THE ENVIRONMENT IS NOT NEUTRAL</div>
+        <div class="law-body">Every hour I stay without a plan to leave Paterson is a vote for who I am right now. The urgency around Ivy Green is not about status — it's about survival of who I'm becoming. I treat the housing search as a business priority, not a life circumstance.</div>
+      </div>
+
+      <div class="card2" style="margin-bottom:10px">
+        <div class="law-num">II</div>
+        <div class="law-title">I PRODUCE BEFORE I CONSUME</div>
+        <div class="law-body">Every day, content and DMs before scrolling. My most valuable cognitive hours belong to creation and offense, not entertainment. I am a producer first. Always.</div>
+      </div>
+
+      <div class="card2" style="margin-bottom:10px">
+        <div class="law-num">III</div>
+        <div class="law-title">I DO NOT REACT — I DECIDE</div>
+        <div class="law-body">Between stimulus and response there is a space. In that space is my power. I protect that space. Three seconds of silence before any response to a trigger. Every time. Without exception. This is how I become Thomas Shelby.</div>
+      </div>
+
+      <div class="card2" style="margin-bottom:10px">
+        <div class="law-num">IV</div>
+        <div class="law-title">MY SONS ARE WATCHING EVERYTHING</div>
+        <div class="law-body">Who I am in the difficult moments — not the wins — is what they encode. When I stay calm under pressure, when I show up fully present, when I handle adversity without crumbling — that is the curriculum. I am teaching at all times.</div>
+      </div>
+
+      <div class="card2" style="margin-bottom:10px">
+        <div class="law-num">V</div>
+        <div class="law-title">THE TWO LEVERS ARE POSTING AND DMs</div>
+        <div class="law-body">Everything else is either preparation or distraction. If an activity isn't content creation, DM outreach, or revenue conversion — it requires justification. I do not confuse motion with progress. Building systems is maintenance. Revenue generation is offense.</div>
+      </div>
+
+      <div class="card2" style="margin-bottom:10px">
+        <div class="law-num">VI</div>
+        <div class="law-title">WHAT I TOLERATE, I TEACH</div>
+        <div class="law-body">Every behavior I accept — from my BM, from my environment, from myself — I am endorsing. I am not required to accept what does not serve the man I am becoming. Elimination is not unkindness. It is integrity.</div>
+      </div>
+
+      <div class="card2" style="margin-bottom:10px">
+        <div class="law-num">VII</div>
+        <div class="law-title">MY FACE IS THE BRAND</div>
+        <div class="law-body">The fear of being public ends in June. My story is the asset. The NSFW work does not define me — my results, my perspective, and my obsession with building something real defines me. I step into the public arena because hiding has a cost I can no longer afford.</div>
+      </div>
+
+      <div class="card2" style="margin-bottom:10px">
+        <div class="law-num">VIII</div>
+        <div class="law-title">CLARITY IS THE SUBSTANCE</div>
+        <div class="law-body">Weed is gone for June. Not as punishment — as a statement. I do not need a substance to manage my mental state. I process stress through my body, through SOVEREIGN, through the work. My baseline, unaltered, is enough. It is more than enough.</div>
+      </div>
+
+      <div class="card2" style="margin-bottom:10px">
+        <div class="law-num">IX</div>
+        <div class="law-title">I TRACK WHAT I WANT TO GROW</div>
+        <div class="law-body">I cannot manage what I do not measure. Income, expenses, content published, DMs sent, trigger responses, son moments — all tracked. Awareness without data is intuition. Both matter. Only one scales.</div>
+      </div>
+
+      <div class="card2" style="margin-bottom:10px">
+        <div class="law-num">X</div>
+        <div class="law-title">THE MAN IS BUILT IN THE MUNDANE</div>
+        <div class="law-body">Not in the big moments. Not in the wins. In the Tuesday mornings when nothing is exciting and the work still gets done. In the moments with my sons when I'm tired and I show up anyway. In the DM I send on day 28 with the same energy as day 1. That is who I am becoming.</div>
+      </div>
+
+      <div class="sep"></div>
+      <div style="text-align:center;padding:8px 0 4px">
+        <div style="font-size:10px;color:var(--dim);letter-spacing:2px;text-transform:uppercase">SOVEREIGN YEAR 25 — JUNE 2026</div>
+        <div style="font-size:12px;color:var(--iv3);margin-top:4px;line-height:1.6">The version of you that your sons need already exists.<br>You're just choosing him more consistently every day.</div>
+      </div>
+    </div>
+
+    <!-- TRACKER TAB -->
+    <div class="sec" id="sec-track">
+      <div class="card">
+        <div class="ct" style="margin-bottom:6px">◈ JUNE TRACKER</div>
+        <div class="st">Daily Check-In</div>
+        <div class="ss">Your accountability board. Simple. Track the non-negotiables.</div>
+      </div>
+
+      <div class="mg3">
+        <div class="met"><div class="mv" id="t-streak">0</div><div class="ml">DAY STREAK</div></div>
+        <div class="met"><div class="mv" id="t-content">0</div><div class="ml">POSTS</div></div>
+        <div class="met"><div class="mv" id="t-dms">0</div><div class="ml">DMs SENT</div></div>
+      </div>
+      <div class="mg">
+        <div class="met"><div class="mv" id="t-income" style="color:var(--amberbr)">$0</div><div class="ml">JUNE INCOME</div></div>
+        <div class="met"><div class="mv" id="t-saved" style="color:var(--embr)">$0</div><div class="ml">IVY FUND</div></div>
+      </div>
+
+      <div class="card2">
+        <div class="card-hd"><span class="ct">TODAY'S NON-NEGOTIABLES</span></div>
+        <div id="checklist">
+          <div class="tracker-row"><span class="t-label">☀️ Sunlight / Morning anchor</span><button class="check-btn" onclick="toggleCheck(this,'sun')">✓</button></div>
+          <div class="tracker-row"><span class="t-label">📝 1 Piece of Content Posted</span><button class="check-btn" onclick="toggleCheck(this,'content')">✓</button></div>
+          <div class="tracker-row"><span class="t-label">📨 10+ DMs Sent</span><button class="check-btn" onclick="toggleCheck(this,'dms')">✓</button></div>
+          <div class="tracker-row"><span class="t-label">🏋️ Trained (PPL)</span><button class="check-btn" onclick="toggleCheck(this,'train')">✓</button></div>
+          <div class="tracker-row"><span class="t-label">👑 Present with sons</span><button class="check-btn" onclick="toggleCheck(this,'sons')">✓</button></div>
+          <div class="tracker-row"><span class="t-label">🧊 Decided, didn't react</span><button class="check-btn" onclick="toggleCheck(this,'patience')">✓</button></div>
+          <div class="tracker-row"><span class="t-label">🚫 Weed-free day</span><button class="check-btn" onclick="toggleCheck(this,'weed')">✓</button></div>
+          <div class="tracker-row"><span class="t-label">📊 Income logged</span><button class="check-btn" onclick="toggleCheck(this,'finance')">✓</button></div>
+        </div>
+      </div>
+
+      <div class="card2">
+        <div class="card-hd"><span class="ct">UPDATE METRICS</span></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">
+          <div>
+            <div class="ct" style="margin-bottom:4px">JUNE INCOME ($)</div>
+            <input type="number" id="inp-income" placeholder="0" style="background:var(--slab2);border:1px solid var(--bd2);border-radius:8px;padding:7px 10px;color:var(--iv);font-size:14px;width:100%;outline:none;font-family:'Rajdhani',sans-serif">
+          </div>
+          <div>
+            <div class="ct" style="margin-bottom:4px">IVY FUND ($)</div>
+            <input type="number" id="inp-saved" placeholder="0" style="background:var(--slab2);border:1px solid var(--bd2);border-radius:8px;padding:7px 10px;color:var(--iv);font-size:14px;width:100%;outline:none;font-family:'Rajdhani',sans-serif">
+          </div>
+        </div>
+        <button onclick="updateMetrics()" style="width:100%;padding:10px;background:linear-gradient(135deg,rgba(201,148,58,.3),rgba(201,148,58,.15));border:1px solid var(--amberdim);border-radius:10px;color:var(--amberbr);font-size:13px;font-weight:800;font-family:'Rajdhani',sans-serif;cursor:pointer;letter-spacing:1px">UPDATE</button>
+      </div>
+
+      <div class="card2">
+        <div class="card-hd"><span class="ct">$5K GOAL PROGRESS</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--dim);margin-bottom:6px">
+          <span>IVY GREEN FUND</span><span id="goal-pct">0%</span>
+        </div>
+        <div style="height:8px;background:var(--slab);border-radius:4px;overflow:hidden;margin-bottom:6px">
+          <div id="goal-bar" style="height:100%;background:linear-gradient(90deg,var(--amber),var(--amberbr));width:0%;border-radius:4px;transition:width .6s"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--dim)">
+          <span>$0</span><span style="color:var(--embr)" id="goal-current">$0 saved</span><span>$5,000</span>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end content -->
+
+  <!-- BOTTOM NAV -->
+  <div class="bnav">
+    <button class="nav-btn active" onclick="switchTab('mirror',this)"><span class="nav-icon">🪞</span><span class="nav-label">MIRROR</span></button>
+    <button class="nav-btn" onclick="switchTab('pillars',this)"><span class="nav-icon">⚡</span><span class="nav-label">PILLARS</span></button>
+    <button class="nav-btn" onclick="switchTab('week',this)"><span class="nav-icon">📅</span><span class="nav-label">WEEKS</span></button>
+    <button class="nav-btn" onclick="switchTab('daily',this)"><span class="nav-icon">☀️</span><span class="nav-label">DAILY</span></button>
+    <button class="nav-btn" onclick="switchTab('laws',this)"><span class="nav-icon">📜</span><span class="nav-label">LAWS</span></button>
+    <button class="nav-btn" onclick="switchTab('track',this)"><span class="nav-icon">🎯</span><span class="nav-label">TRACK</span></button>
+  </div>
+</div>
+
+<script>
+// OPENER ANIMATION
+const lines = [
+  ["SYSTEM ASSESSMENT COMPLETE", "50 variables analyzed. 6 critical findings.", "Initiating JUNE PROTOCOL..."],
+];
+let li = 0;
+function typeEl(el, text, cb) {
+  el.textContent = '';
+  let i = 0;
+  el.classList.add('sw-cur');
+  const t = setInterval(() => {
+    el.textContent += text[i++];
+    if (i >= text.length) { clearInterval(t); el.classList.remove('sw-cur'); if(cb) cb(); }
+  }, 28);
+}
+setTimeout(() => {
+  typeEl(document.getElementById('op-l1'), "SYSTEM ASSESSMENT COMPLETE", () => {
+    setTimeout(() => typeEl(document.getElementById('op-l2'), "50 variables analyzed. 6 critical findings.", () => {
+      setTimeout(() => typeEl(document.getElementById('op-l3'), "Initiating JUNE PROTOCOL...", null), 400);
+    }), 200);
+  });
+}, 1100);
+
+function dismissOpener() {
+  const win = document.querySelector('.sys-win');
+  const op = document.getElementById('opener');
+  win.classList.add('shatter');
+  setTimeout(() => {
+    op.classList.add('dismissing');
+    document.getElementById('mainApp').style.opacity = '1';
+    document.getElementById('mainApp').style.transition = 'opacity .4s';
+  }, 350);
+  setTimeout(() => { op.style.display = 'none'; }, 800);
+}
+
+// MONTH PROGRESS
+function updateProgress() {
+  const now = new Date();
+  const junStart = new Date('2026-06-01');
+  const junEnd = new Date('2026-07-01');
+  const total = junEnd - junStart;
+  const elapsed = now - junStart;
+  const pct = Math.max(0, Math.min(100, (elapsed/total)*100));
+  const day = Math.max(1, Math.min(30, Math.floor(elapsed/(1000*60*60*24))+1));
+  document.getElementById('monthProg').style.width = pct + '%';
+  document.getElementById('progText').textContent = 'DAY ' + day;
+}
+updateProgress();
+
+// TAB NAVIGATION
+function switchTab(name, btn) {
+  document.querySelectorAll('.sec').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('sec-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+function si(section, panel, btn) {
+  const prefix = section + '-';
+  document.querySelectorAll('[id^="'+prefix+'"]').forEach(p => p.classList.remove('active'));
+  document.getElementById(prefix + panel).classList.add('active');
+  btn.closest('.itabs').querySelectorAll('.itab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// TRACKER
+const state = {income:0,saved:0,streak:0,content:0,dms:0,checks:{}};
+function toggleCheck(btn, key) {
+  btn.classList.toggle('done');
+  state.checks[key] = btn.classList.contains('done');
+  if(key==='content' && state.checks[key]) state.content++;
+  if(key==='dms' && state.checks[key]) state.dms++;
+  document.getElementById('t-content').textContent = state.content;
+  document.getElementById('t-dms').textContent = state.dms;
+  const allDone = Object.values(state.checks).filter(Boolean).length;
+  if(allDone >= 6) state.streak = (state.streak||0) + 0;
+  document.getElementById('t-streak').textContent = state.streak;
+}
+function updateMetrics() {
+  const inc = parseInt(document.getElementById('inp-income').value)||0;
+  const saved = parseInt(document.getElementById('inp-saved').value)||0;
+  state.income = inc; state.saved = saved;
+  document.getElementById('t-income').textContent = '$'+inc.toLocaleString();
+  document.getElementById('t-saved').textContent = '$'+saved.toLocaleString();
+  const pct = Math.min(100, Math.round((saved/5000)*100));
+  document.getElementById('goal-bar').style.width = pct+'%';
+  document.getElementById('goal-pct').textContent = pct+'%';
+  document.getElementById('goal-current').textContent = '$'+saved.toLocaleString()+' saved';
+}
+</script>
+</body>
+</html>
